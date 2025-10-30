@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Change Background Color</title>
+</head>
+
+<body>
+<h1>Welcome!</h1> 
+<p>The background color will change 5 seconds after the page loads.</p>
+
+<script>    
+    // Function to change the background color...
+    function changeBackgroundColor() { 
+      document.body.style.backgroundColor = "#d1f7c4"; // Light green color 
+    } 
+    // This function runs after the page is fully loaded...
+    window.onload = function() { 
+      setTimeout(changeBackgroundColor, 5000); // Set a timer to change background color after 5 seconds (5000 milliseconds)
+    }; 
+</script>
+</body>
+</html>
+
+
+<!-- 
+WAP to change background color after 5 seconds of page load.
+-->

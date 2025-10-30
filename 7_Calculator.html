@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      margin-top: 60px;
+    }
+
+    .calculator {
+      border: 2px solid #333;
+      padding: 20px;
+      border-radius: 10px;
+      background-color: #f3f3f3;
+      box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    #result {
+      width: 90%;
+      padding: 15px;
+      font-size: 24px;
+      margin-bottom: 15px;
+      text-align: right;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 60px);
+      grid-gap: 10px;
+    }
+    button {
+      padding: 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background-color: #ddd;
+      transition: background-color 0.2s ease;
+    }
+    button:hover {
+      background-color: #bbb;
+    }
+
+    .operator {
+      background-color: #f9a825;
+      width: 112px;
+    }
+    .operator:hover {
+      background-color: #f57f17;
+    }
+
+    .equal {
+      background-color: #4caf50;
+      color: white;
+    }
+    .equal:hover {
+      background-color: #388e3c;
+    }
+
+    .clear {
+      width: 322px;
+      background-color: #e53935;
+      color: white;
+    }
+    .clear:hover {
+      background-color: #c62828;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="calculator">
+    <input type="text" id="result" readonly>
+    <div class="btn-grid">
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button class="operator" onclick="appendValue('/')">÷</button>
+
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button class="operator" onclick="appendValue('*')">×</button>
+
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button class="operator" onclick="appendValue('-')">−</button>
+
+      <button onclick="appendValue('0')">0</button>
+      <button onclick="appendValue('.')">.</button>
+      <button class="equal" onclick="calculateResult()">=</button>
+      <button class="operator" onclick="appendValue('+')">+</button>
+
+      <button class="clear" onclick="clearResult()" style="grid-column: span 4;">Clear</button>
+    </div>
+  </div>
+
+  <script>
+    const result = document.getElementById("result");
+    // Add value to the result 
+    function appendValue(value) {
+      result.value += value;
+    }
+
+    function clearResult() {
+      result.value = "";
+    }
+
+    function calculateResult() {
+      try {
+        result.value = eval(result.value);
+      } catch {
+        result.value = "Error";
+      }
+    }
+  </script>
+</body>
+</html>
+
+
+<!-- 
+Create a calculator using HTML, CSS, and Javascript. 
+--------------------------------------------------------------------------------------
+It features a user-friendly interface with buttons for digits, operators, and a result area for the result.
+The calculator supports basic arithmetic operations such as addition, subtraction, multiplication, and division.
+The JavaScript functions handle appending values to the result, clearing the result, and calculating the result using the eval function.
+The design is responsive and visually appealing, making it easy to use on various devices.
+
+= (Equals Button): Evaluates the expression using eval().
+
+Create an advanced calculator with history, percentage, 
+and scientific functions like sin, cos, sqrt).
+-->
